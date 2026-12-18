@@ -1,6 +1,5 @@
 ---
 title: 关于我
-city: 北京
 intro: 独立开发者，做 Web 和移动应用。最近在折腾鸿蒙、Linux 和 AI Agent。
 ---
 

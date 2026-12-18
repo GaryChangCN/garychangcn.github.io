@@ -143,7 +143,8 @@ footer,
   white-space: nowrap;
 }
 .brand img {
-  filter: drop-shadow(0 3px 5px #2854bd30);
+  border-radius: 50%;
+  display: block;
 }
 nav {
   position: absolute;
@@ -233,86 +234,25 @@ nav a[aria-current] {
   width: 50%;
   height: 50%;
 }
-/* The author comes first, even when the featured projects change. */
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   align-items: center;
-  padding-block: clamp(54px, 8vh, 92px) clamp(54px, 7.5vh, 80px);
   gap: 3%;
-}
-.hello {
-  font-size: clamp(21px, 1.8vw, 26px);
-  font-weight: 550;
+  padding-block: clamp(36px, 5vw, 66px);
 }
 .intro h1 {
-  font-size: clamp(56px, 6.2vw, 87px);
-  line-height: 1.14;
-  letter-spacing: -0.04em;
-  word-spacing: 0.03em;
-  margin: 1px 0 18px -3px;
-}
-.intro h1 span {
-  color: #498bff;
-}
-.bio,
-.since {
-  font-size: clamp(16px, 1.25vw, 18px);
-  line-height: 1.85;
-  color: var(--secondary);
-  text-wrap: pretty;
-}
-.since a {
-  color: var(--link);
-  text-decoration: underline;
-  text-decoration-color: var(--line);
-  text-underline-offset: 4px;
-}
-.since a:hover {
-  text-decoration-color: currentColor;
-}
-.social,
-.social > * {
-  display: flex;
-  align-items: center;
-}
-.social {
-  gap: 12px;
-  margin-top: 26px;
-}
-.social > * {
-  gap: 8px;
-  font-size: 15px;
-  font-weight: 520;
-}
-.social .i {
-  width: 18px;
-  height: 18px;
-}
-.social a {
-  padding: 9px 18px;
-  border-radius: 28px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  transition: 0.2s;
-}
-.social a:first-child {
-  background: var(--ink);
-  color: var(--contrast);
-}
-.social a:hover {
-  transform: translateY(-2px);
-}
-.social span {
-  margin-left: 8px;
-  color: var(--secondary);
-  gap: 4px;
+  font-size: clamp(48px, 5.9vw, 76px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-weight: 680;
 }
 .desk {
   display: block;
-  min-width: 0;
   width: 100%;
+  max-width: 396px;
   height: auto;
+  justify-self: end;
   filter: drop-shadow(0 16px 45px #376de12e);
 }
 .previews {
@@ -916,12 +856,6 @@ dialog::backdrop {
   .card p {
     font-size: 14px;
   }
-  .intro {
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  }
-  .intro h1 {
-    font-size: clamp(54px, 7vw, 68px);
-  }
   .previews {
     gap: 12px;
   }
@@ -972,46 +906,15 @@ dialog::backdrop {
     width: 18px;
     height: 18px;
   }
-  .intro {
-    display: block;
-    position: relative;
-    padding-block: 48px 46px;
+  .actions > a {
+    display: none;
   }
-  .hello {
-    font-size: 18px;
+  .intro {
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    padding-block: 44px;
   }
   .intro h1 {
-    font-size: clamp(38px, 9.4vw, 62px);
-    margin: 3px 0 20px -1px;
-  }
-  .bio,
-  .since {
-    font-size: 15px;
-    line-height: 1.8;
-  }
-  .since {
-    margin-top: 5px;
-  }
-  .desk {
-    width: 33%;
-    max-width: 176px;
-    position: absolute;
-    top: 42px;
-    right: -2%;
-  }
-  .social {
-    gap: 8px;
-    margin-top: 21px;
-  }
-  .social > * {
-    font-size: 14px;
-    gap: 5px;
-  }
-  .social a {
-    padding: 8px 13px;
-  }
-  .social span {
-    margin-left: 4px;
+    font-size: clamp(26px, 8vw, 54px);
   }
   .previews {
     grid-template-columns: 1fr;
@@ -1172,16 +1075,6 @@ dialog::backdrop {
   .catalog .filters > * {
     padding: 5px 9px;
     font-size: 12px;
-  }
-  .desk {
-    top: 48px;
-    width: 32%;
-  }
-  .intro h1 {
-    font-size: 9.6vw;
-  }
-  .social span {
-    margin-left: 0;
   }
 }
 @media (max-width: 360px) {

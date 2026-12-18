@@ -12,16 +12,26 @@ const write = (name, body) => fs.writeFileSync(file(name), body)
 const run = (...args) =>
   execFileSync(process.execPath, [resolve('scripts/build.js'), ...args], { cwd: dir, stdio: 'pipe' })
 try {
-  for (const path of ['content', 'assets', 'show', 'images', '.nojekyll', 'CNAME'])
+  for (const path of [
+    'content',
+    'assets',
+    'show',
+    'images',
+    'favicon.ico',
+    'favicon.png',
+    '.nojekyll',
+    'CNAME',
+  ])
     fs.cpSync(path, file(path), { recursive: true })
   run()
   run('--check')
   const before = read('scripts/generated.json')
   const initial = read('index.html')
-  assert.match(initial, /<h1[^>]*>Gary Chang/)
+  assert.match(initial, /<h1[^>]*>Gary 的自留地<\/h1>/)
+  assert.match(initial, /<link rel="icon" href="\/favicon\.ico">/)
   assert.match(initial, /class="intro wrap"[\s\S]+class="work wrap"[\s\S]+class="writing wrap"/)
   assert.match(initial, /href="mailto:garychangcn@hotmail.com"/)
-  assert.match(initial, /class="brand"[^>]*><img src="\/assets\/g\.svg"/)
+  assert.match(initial, /class="brand"[^>]*><img src="\/favicon\.ico"/)
   assert.doesNotMatch(initial, /lake\.webp|class="clock/)
   assert.match(read('projects/index.html'), /data-filter="repo"/)
   assert.match(read('projects/index.html'), /data-filter="site"/)

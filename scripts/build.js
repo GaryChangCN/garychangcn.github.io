@@ -30,7 +30,7 @@ function page(url, title, body, active = articles, desc, article = false) {
 page(
   '/',
   '',
-  introduction(about, posts.length) +
+  introduction() +
     highlights(picks) +
     '<section class="writing wrap">' +
     heading('最近文章', 'pen', articles, '全部文章') +
@@ -155,7 +155,10 @@ for (const [file, html] of outputs) {
   for (const [, link] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const path = decodeURIComponent(link.split(/[?#]/)[0]).slice(1)
     const target = !path || path.endsWith('/') ? path + 'index.html' : path
-    if (!outputs.has(target) && !(/^(assets|images|show)\//.test(target) && fs.existsSync(target)))
+    if (
+      !outputs.has(target) &&
+      !(/^(?:(?:assets|images|show)\/|favicon\.(?:ico|png)$)/.test(target) && fs.existsSync(target))
+    )
       throw Error(file + ' → ' + link)
   }
 }
