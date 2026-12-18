@@ -96,6 +96,17 @@ export function collection(type) {
       }
       if (item.icon && !/^\/assets\/projects\/[\w.-]+$/.test(item.icon))
         throw Error('图标位置有误 ' + file)
+      if (
+        item.screens &&
+        (!Array.isArray(item.screens) ||
+          ![1, 3].includes(item.screens.length) ||
+          item.screens.some(
+            (src) => !/^\/assets\/showcase\/[\w.-]+$/.test(src) || !fs.existsSync('.' + src),
+          ))
+      )
+        throw Error('请提供一张宽图或三张手机截图 ' + file)
+      if (item.accent && !['ember', 'indigo', 'sky', 'slate'].includes(item.accent))
+        throw Error('展示配色有误 ' + file)
       if (item.featured != null && (!Number.isInteger(item.featured) || item.featured < 1))
         throw Error('精选顺序有误 ' + file)
       return { ...item, day, url: item.site || item.repo }

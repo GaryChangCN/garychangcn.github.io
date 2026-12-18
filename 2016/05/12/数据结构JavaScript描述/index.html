@@ -9,21 +9,21 @@
 <meta property="og:title" content="数据结构JavaScript描述——列表（一） · Gary Chang">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://garychang.cn/2016/05/12/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84JavaScript%E6%8F%8F%E8%BF%B0/">
-<meta property="og:image" content="https://garychang.cn/assets/lake.webp">
+<meta property="og:image" content="https://garychang.cn/assets/projects/shiyao.webp">
 <link rel="icon" href="/assets/g.svg">
 <link rel="alternate" type="application/rss+xml" title="Gary Chang" href="/feed.xml">
-<script>try{document.documentElement.dataset.theme=localStorage.theme||'light'}catch{}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.theme||'dark'}catch{}</script>
 <link rel="stylesheet" href="/assets/site.css">
 <script defer src="/assets/site.js"></script>
 </head>
 <body class="inner">
-<header class="bar wrap">
-<a href="/" class="brand" aria-label="Gary Chang 首页"><img src="/assets/g.svg" width="36" height="36" alt="">GaryChang</a>
-<nav class="glass"><a href="/" >首页</a><a href="/projects/" >作品</a><a href="/archives/" aria-current="page">文章</a><a href="/about/" >关于</a></nav>
-<div class="actions"><button class="glass circle" id="find" aria-label="搜索作品和文章" title="搜索（/）"><svg class="i search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg></button>
-<button class="glass circle" id="theme" aria-label="切换深色模式" title="切换明暗主题"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button></div>
-</header>
-<main class="wrap"><article class="paper glass">
+<header class="bar"><div class="wrap bar-inner">
+<a href="/" class="brand" aria-label="Gary Chang 首页"><svg viewBox="0 0 46 32" aria-hidden="true"><path d="M25 7a12 12 0 1 0 0 18V16H15M42 7a12 12 0 1 0 0 18" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Gary Chang</a>
+<nav aria-label="主导航"><a href="/" >首页</a><a href="/projects/" >作品</a><a href="/archives/" aria-current="page">文章</a><a href="/about/" >关于</a></nav>
+<div class="actions"><a href="https://github.com/GaryChangCN" class="circle" aria-label="GitHub"><svg class="i github" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.63 22.4c.58.11.79-.25.79-.55v-2.14c-3.22.7-3.9-1.38-3.9-1.38-.52-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.77 2.71 1.26 3.37.96.1-.74.41-1.25.74-1.54-2.57-.29-5.27-1.28-5.27-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.19-1.49 3.16-1.18 3.16-1.18.64 1.59.24 2.76.12 3.05a4.46 4.46 0 0 1 1.18 3.1c0 4.43-2.7 5.41-5.28 5.69.42.36.79 1.07.79 2.16v3.16c0 .3.2.67.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg></a><button class="circle" id="find" aria-label="搜索作品和文章" title="搜索（/）"><svg class="i search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg></button>
+<button class="circle" id="theme" aria-label="切换深色模式" title="切换明暗主题"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button></div>
+</div></header>
+<main class="wrap"><article class="paper">
     <a class="back" href="/archives/">← 全部文章</a>
     <h1>数据结构JavaScript描述——列表（一）</h1>
     <div class="meta"><time>2016-05-11</time><a href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a><a href="/tags/javascript/"># javascript</a></div>
@@ -100,7 +100,7 @@
 </div>
     <div class="related"><a href="/2016/05/29/body-parser/">← npm body-parser 中文api</a><a href="/2016/04/17/Ajaxpacking/">JavaScript Ajax封装 类似jQuery Ajax →</a></div>
   </article></main>
-<footer class="wrap"><span>© 2016–2026 Gary Chang</span><a href="https://github.com/GaryChangCN">GitHub</a><a href="/feed.xml">RSS</a><a href="/about/">关于我</a></footer>
+<footer class="wrap"><span>© 2016–2026 Gary Chang</span><a href="https://github.com/GaryChangCN">GitHub</a><a href="/feed.xml">RSS</a><a href="mailto:garychangcn@hotmail.com">联系我</a></footer>
 <dialog aria-label="搜索作品和文章"><div class="query"><svg class="i search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><input aria-label="搜索" type="search" placeholder="搜索作品、文章、标签…" autofocus><button aria-label="关闭搜索"><svg class="i close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="results" aria-live="polite"></div></dialog>
 </body>
 </html>

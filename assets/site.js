@@ -1,40 +1,35 @@
 const $ = (selector) => document.querySelector(selector)
 const page = document.documentElement
 const theme = $('#theme')
-const reflectTheme = () => theme.setAttribute('aria-pressed', page.dataset.theme === 'dark')
+const reflectTheme = () => theme.setAttribute('aria-pressed', page.dataset.theme !== 'light')
 reflectTheme()
 theme.onclick = () => {
-  page.dataset.theme = page.dataset.theme === 'dark' ? 'light' : 'dark'
+  page.dataset.theme = page.dataset.theme !== 'light' ? 'light' : 'dark'
   try {
     localStorage.theme = page.dataset.theme
   } catch {}
   reflectTheme()
 }
 
-if ($('.clock')) {
-  function update() {
-    const now = new Date()
-    const s = now.getUTCSeconds()
-    const m = now.getUTCMinutes() + s / 60
-    const h = (now.getUTCHours() + 8) % 24
-    $('#hour').style.transform = `rotate(${(h + m / 60) * 30}deg)`
-    $('#minute').style.transform = `rotate(${m * 6}deg)`
-    $('#second').style.transform = `rotate(${s * 6}deg)`
-    $('.clock').ariaLabel = $('.clock').title =
-      '北京时间 ' + [h, Math.floor(m), s].map((n) => String(n).padStart(2, '0')).join(':')
-  }
-  update()
-  setInterval(update, 1000)
-}
-
 const filters = document.querySelectorAll('[data-filter]')
-for (const button of filters)
+for (const button of filters) {
   button.onclick = () => {
     for (const item of filters) item.setAttribute('aria-pressed', item === button)
+    const value = button.dataset.filter
+    let count = 0
     for (const card of document.querySelectorAll('.card')) {
-      card.hidden = !!button.dataset.filter && card.dataset.platform !== button.dataset.filter
+      card.hidden = value.startsWith('platform:')
+        ? card.dataset.platform !== value.slice(9)
+        : !!value && !card.dataset.link.split(' ').includes(value)
+      if (!card.hidden) count++
     }
+    for (const section of document.querySelectorAll('.group'))
+      section.hidden = !section.querySelector('.card:not([hidden])')
+    const status = $('.status')
+    status.hidden = !value
+    status.textContent = count ? '匹配 ' + count + ' 个作品' : '没有符合条件的作品'
   }
+}
 
 const dialog = $('dialog')
 const input = $('.query input')
@@ -93,15 +88,8 @@ document.addEventListener('keydown', (e) => {
 })
 
 if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
-  for (const pane of document.querySelectorAll('.card,nav,.social a,.circle')) {
-    pane.onpointermove = (e) => {
-      const box = pane.getBoundingClientRect()
-      pane.style.setProperty('--x', e.clientX - box.left + 'px')
-      pane.style.setProperty('--y', e.clientY - box.top + 'px')
-    }
-    pane.onpointerleave = () => {
-      pane.style.removeProperty('--x')
-      pane.style.removeProperty('--y')
-    }
-  }
+  const nav = $('.bar nav')
+  nav.onpointermove = (e) =>
+    nav.style.setProperty('--x', e.clientX - nav.getBoundingClientRect().left + 'px')
+  nav.onpointerleave = () => nav.style.removeProperty('--x')
 }

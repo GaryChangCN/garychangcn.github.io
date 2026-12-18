@@ -18,6 +18,9 @@ try {
   run('--check')
   const before = read('scripts/generated.json')
   const initial = read('index.html')
+  assert.doesNotMatch(initial, /lake\.webp|class="clock/)
+  assert.match(read('projects/index.html'), /data-filter="repo"/)
+  assert.match(read('projects/index.html'), /data-filter="site"/)
   write(
     'content/posts/test-roundtrip.md',
     `---
@@ -40,6 +43,11 @@ featured: 1
 ---
 临时简介。
 `
+  write(
+    'content/projects/000-check.md',
+    testProject.replace('featured: 1', 'featured: 1\nscreens: [/assets/showcase/missing.webp]'),
+  )
+  assert.throws(() => run(), /宽图或三张手机截图/)
   write('content/projects/000-check.md', testProject)
   assert.throws(() => run('--check'))
   run()
@@ -55,6 +63,7 @@ featured: 1
   ]) {
     assert.ok(read(path).includes('/posts/test-roundtrip/'), path)
   }
+  assert.match(read('projects/index.html'), /data-filter="platform:TestPlatform"/)
   assert.match(read('posts/test-roundtrip/index.html'), /测试 &amp; 验收/)
   for (const path of ['index.html', 'projects/index.html', 'content.json'])
     assert.match(read(path), /临时应用/)

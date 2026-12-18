@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import { dirname } from 'node:path'
 import { collection, readFile, origin, esc, taxonomy } from './content.js'
-import { layout, hero, cards, rows, heading, postBody, bio } from './ui.js'
+import { layout, hero, catalog, rows, heading, postBody, bio } from './ui.js'
 
 const posts = collection('posts')
 const projects = collection('projects')
@@ -30,30 +30,19 @@ function page(url, title, body, active = articles, desc, article = false) {
 page(
   '/',
   '',
-  hero() +
-    heading('精选作品', 'grid', works, '全部作品') +
-    cards(picks) +
+  hero(picks) +
+    '<section class="writing wrap">' +
     heading('最近文章', 'pen', articles, '全部文章') +
-    rows(posts.slice(0, 5)),
+    rows(posts.slice(0, 5)) +
+    '</section>',
   '/',
   bio,
 )
-
-const allPlatforms = [...new Set(projects.map((p) => p.platform))]
-const filters = ['全部', ...allPlatforms]
-  .map((t, i) => `<button aria-pressed="${i === 0}" data-filter="${i ? esc(t) : ''}">${esc(t)}</button>`)
-  .join('')
-page(
-  works,
-  '作品',
-  `<div class="title"><h1>作品</h1><div class="filters glass">${filters}</div></div>` +
-    cards(projects, true),
-  works,
-)
+page(works, '作品', catalog(projects, picks), works)
 page(
   '/about/',
   about.title,
-  `<article class="paper glass"><h1>${esc(about.title)}</h1><div class="prose">${about.html}</div></article>`,
+  `<article class="paper"><h1>${esc(about.title)}</h1><div class="prose">${about.html}</div></article>`,
   '/about/',
   about.text,
 )
@@ -76,7 +65,7 @@ function archive(url, title, body) {
   page(
     url,
     title,
-    `<div class="title"><h1>${esc(title)}</h1><div class="filters glass">${nav}</div></div>${body}`,
+    `<div class="title"><h1>${esc(title)}</h1><div class="filters">${nav}</div></div>${body}`,
   )
 }
 const years = [...new Set(posts.map((p) => p.day.slice(0, 4)))]
@@ -100,7 +89,7 @@ for (const group of ['tags', 'categories']) {
   archive(
     '/' + group + '/',
     group === 'tags' ? '标签' : '分类',
-    `<div class="chips">${chips.map((t) => `<a class="glass" href="${t.url}">${esc(t.name)} <small>${t.count}</small></a>`).join('')}</div>`,
+    `<div class="chips">${chips.map((t) => `<a href="${t.url}">${esc(t.name)} <small>${t.count}</small></a>`).join('')}</div>`,
   )
 }
 
@@ -125,7 +114,7 @@ emit(
   layout({
     url: '/404.html',
     title: '找不到页面',
-    body: '<section class="paper glass"><h1>找不到页面</h1><a href="/">返回首页</a> · <a href="/archives/">浏览全部文章</a></section>',
+    body: '<section class="paper"><h1>找不到页面</h1><a href="/">返回首页</a> · <a href="/archives/">浏览全部文章</a></section>',
   }),
 )
 const search = [...projects, ...posts].map(({ url, title, text, tags, platform }) => ({
