@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import { dirname } from 'node:path'
 import { collection, readFile, origin, esc, taxonomy } from './content.js'
-import { layout, hero, catalog, rows, heading, postBody, bio } from './ui.js'
+import { layout, introduction, highlights, catalog, rows, heading, postBody, bio } from './ui.js'
 
 const posts = collection('posts')
 const projects = collection('projects')
@@ -30,13 +30,14 @@ function page(url, title, body, active = articles, desc, article = false) {
 page(
   '/',
   '',
-  hero(picks) +
+  introduction(about, posts.length) +
+    highlights(picks) +
     '<section class="writing wrap">' +
     heading('最近文章', 'pen', articles, '全部文章') +
     rows(posts.slice(0, 5)) +
     '</section>',
   '/',
-  bio,
+  about.intro || bio,
 )
 page(works, '作品', catalog(projects, picks), works)
 page(

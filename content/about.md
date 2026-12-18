@@ -1,5 +1,7 @@
 ---
 title: 关于我
+city: 北京
+intro: 独立开发者，做 Web 和移动应用。最近在折腾鸿蒙、Linux 和 AI Agent。
 ---
 
 我是 Gary Chang，住在北京。以前在博客的自我介绍里，我只写了一句「普通的程序员」。

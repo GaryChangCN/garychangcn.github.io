@@ -105,9 +105,6 @@ summary {
 .brand,
 nav,
 .actions,
-.product,
-.ctas,
-.ctas a,
 .badges,
 .badges a,
 .head,
@@ -145,9 +142,8 @@ footer,
   gap: 10px;
   white-space: nowrap;
 }
-.brand svg {
-  width: 39px;
-  height: 30px;
+.brand img {
+  filter: drop-shadow(0 3px 5px #2854bd30);
 }
 nav {
   position: absolute;
@@ -217,60 +213,6 @@ nav a[aria-current] {
   }
 }
 
-/* Full-width product stages */
-.showcase {
-  position: relative;
-  isolation: isolate;
-  text-align: center;
-  overflow: hidden;
-  background: var(--stage, #030304);
-  color: white;
-  --glow: 82 92 140;
-}
-.ember {
-  --glow: 232 84 24;
-}
-.indigo {
-  --glow: 124 102 255;
-  --stage: #0b0b19;
-}
-.sky {
-  --glow: 58 151 255;
-  --stage: #061121;
-}
-[data-theme='light'] .showcase {
-  --stage: #fafafa;
-  color: #121216;
-}
-.showcase:before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: var(--tint);
-  background: radial-gradient(
-    ellipse 49% 51% at 50% 88%,
-    rgb(var(--glow) / 0.77),
-    rgb(var(--glow) / 0.23) 54%,
-    transparent 100%
-  );
-}
-.copy {
-  padding-inline: 22px;
-  margin: auto;
-  max-width: 1000px;
-}
-.lead .copy {
-  padding-top: clamp(44px, 6vh, 78px);
-}
-.product {
-  justify-content: center;
-  gap: 12px;
-  font-size: 26px;
-  line-height: 1.2;
-  font-weight: 630;
-  letter-spacing: -0.025em;
-}
 .app-icon {
   display: block;
   border-radius: 23%;
@@ -280,10 +222,6 @@ nav a[aria-current] {
 }
 .app-icon[src*='shiyao'] {
   border-radius: 50%;
-}
-.product .app-icon {
-  width: 44px;
-  height: 44px;
 }
 .fallback {
   display: grid;
@@ -295,92 +233,189 @@ nav a[aria-current] {
   width: 50%;
   height: 50%;
 }
-.showcase :is(h1, h2) {
-  line-height: 1.2;
-  text-wrap: balance;
-  letter-spacing: -0.05em;
-  font-weight: 700;
-  overflow-wrap: anywhere;
+/* The author comes first, even when the featured projects change. */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  padding-block: clamp(54px, 8vh, 92px) clamp(54px, 7.5vh, 80px);
+  gap: 3%;
 }
-.lead h1 {
-  font-size: clamp(44px, 5vw, 76px);
-  margin: 19px 0 13px;
+.hello {
+  font-size: clamp(21px, 1.8vw, 26px);
+  font-weight: 550;
 }
-.showcase p {
-  overflow-wrap: anywhere;
-  color: #b4b3b9;
-  font-size: clamp(17px, 1.4vw, 21px);
-  line-height: 1.6;
-  letter-spacing: 0.005em;
-  text-wrap: balance;
+.intro h1 {
+  font-size: clamp(56px, 6.2vw, 87px);
+  line-height: 1.14;
+  letter-spacing: -0.04em;
+  word-spacing: 0.03em;
+  margin: 1px 0 18px -3px;
 }
-[data-theme='light'] .showcase p {
-  overflow-wrap: anywhere;
-  color: #585860;
+.intro h1 span {
+  color: #498bff;
 }
-.ctas {
+.bio,
+.since {
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.85;
+  color: var(--secondary);
+  text-wrap: pretty;
+}
+.since a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+.since a:hover {
+  text-decoration-color: currentColor;
+}
+.social,
+.social > * {
+  display: flex;
+  align-items: center;
+}
+.social {
+  gap: 12px;
   margin-top: 26px;
-  justify-content: center;
-  gap: 26px;
 }
-.ctas a {
-  font-size: 16px;
+.social > * {
+  gap: 8px;
+  font-size: 15px;
   font-weight: 520;
-  gap: 5px;
-  line-height: 44px;
 }
-.ctas .i {
-  width: 17px;
-  height: 17px;
-  transition: transform 0.24s;
+.social .i {
+  width: 18px;
+  height: 18px;
 }
-.ctas .visit {
-  padding: 0 21px 0 24px;
-  color: #101012;
-  background: white;
-  border-radius: 34px;
-  transition: transform 0.2s;
+.social a {
+  padding: 9px 18px;
+  border-radius: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: 0.2s;
 }
-[data-theme='light'] .visit {
-  background: #18181b;
-  color: white;
+.social a:first-child {
+  background: var(--ink);
+  color: var(--contrast);
 }
-.visit:hover {
+.social a:hover {
   transform: translateY(-2px);
 }
-.visit:hover .i {
-  transform: translate(2px, -2px);
+.social span {
+  margin-left: 8px;
+  color: var(--secondary);
+  gap: 4px;
 }
-.ctas a:hover .next {
-  transform: translateX(3px);
+.desk {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 45px #376de12e);
+}
+.previews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+.showcase {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  padding: 22px 22px 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--surface);
+  --glow: 82 92 140;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.ember {
+  --glow: 235 107 47;
+}
+.indigo {
+  --glow: 132 104 255;
+}
+.sky {
+  --glow: 58 151 255;
+}
+.showcase:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: var(--tint);
+  background: radial-gradient(
+    ellipse 95% 70% at 50% 108%,
+    rgb(var(--glow) / 0.68),
+    rgb(var(--glow) / 0.17) 68%,
+    transparent
+  );
+}
+.showcase h3 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 21px;
+  font-weight: 620;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.showcase .out {
+  margin-left: auto;
+  color: var(--secondary);
+  width: 18px;
+  transition: transform 0.25s;
+}
+.showcase .app-icon {
+  width: 36px;
+  height: 36px;
+}
+.showcase p {
+  margin: 13px 0 19px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--secondary);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
 }
 .art {
   position: relative;
-  display: block;
-  margin: 46px auto 0;
-  outline-offset: -3px;
+  margin: auto auto 0;
+  width: 96%;
+  aspect-ratio: 2.35;
+  transition: transform 0.45s cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 .art img {
   display: block;
   height: auto;
-  transition: translate 0.55s cubic-bezier(0.2, 0.65, 0.3, 1);
+  width: 100%;
+}
+.wide img {
+  position: absolute;
+  inset: 0 auto auto;
+  filter: drop-shadow(0 6px 12px #0003);
 }
 .phones {
-  width: min(85vw, 1120px);
-  aspect-ratio: 2.27;
+  width: 110%;
+  margin-left: -5%;
+  aspect-ratio: 2.69;
 }
 .phones img {
-  width: 32%;
   position: absolute;
-  top: 12%;
-  filter: drop-shadow(0 14px 22px #0007);
+  width: 34%;
+  top: 14%;
+  filter: drop-shadow(0 5px 8px #0005);
 }
 .phones img:first-child {
+  width: 40%;
+  left: 30%;
   z-index: 1;
-  left: 31.5%;
-  width: 37%;
   top: 0;
-  filter: drop-shadow(0 22px 30px #0009);
 }
 .phones img:nth-child(2) {
   left: 5%;
@@ -390,68 +425,17 @@ nav a[aria-current] {
   right: 5%;
   transform: rotate(10deg);
 }
-.wide {
-  width: min(75vw, 940px);
-  aspect-ratio: 2.1;
-}
-.wide img {
-  width: 100%;
-}
-.showcase:not(:has(.art)) {
-  padding-bottom: 80px;
-}
-.pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  padding: 12px;
-}
-.support:only-child {
-  grid-column: 1/-1;
-}
-.support {
-  padding-top: 55px;
-  display: flex;
-  flex-direction: column;
-}
-.support .product {
-  font-size: 22px;
-  gap: 9px;
-}
-.support .app-icon {
-  width: 36px;
-  height: 36px;
-}
-.support h2 {
-  font-size: clamp(30px, 2.9vw, 52px);
-  margin: 16px 0 10px;
-}
-.support p {
-  font-size: 16px;
-}
-.support .ctas {
-  margin-top: 16px;
-}
-.support .visit,
-[data-theme='light'] .support .visit {
-  background: none;
-  color: inherit;
-  font-size: 15px;
-  line-height: 34px;
-}
-.support .copy {
-  margin: 0 auto 32px;
-}
-.support .art {
-  width: min(82%, 600px);
-  margin-top: auto;
-  aspect-ratio: 1.94;
-}
-.support .phones {
-  aspect-ratio: 2.27;
+@media (hover: hover) {
+  .showcase:hover .art {
+    transform: translateY(-5px);
+  }
+  .showcase:hover .out {
+    transform: translate(2px, -2px);
+    color: var(--ink);
+  }
 }
 .writing {
-  margin-block: 76px 60px;
+  margin-block: 50px 20px;
 }
 
 /* Directory: opaque cards, platform and destination filters */
@@ -886,9 +870,6 @@ dialog::backdrop {
   border-radius: 24px;
 }
 @media (hover: hover) {
-  .art:hover img:first-child {
-    translate: 0 -6px;
-  }
   .card:hover,
   .chips a:hover,
   #results a:hover {
@@ -913,8 +894,9 @@ dialog::backdrop {
     font-size: 17px;
     gap: 7px;
   }
-  .brand svg {
+  .brand img {
     width: 34px;
+    height: 34px;
   }
   nav a {
     padding: 0 17px;
@@ -934,11 +916,28 @@ dialog::backdrop {
   .card p {
     font-size: 14px;
   }
-  .phones {
-    width: 95vw;
+  .intro {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   }
-  .support p {
-    font-size: 15px;
+  .intro h1 {
+    font-size: clamp(54px, 7vw, 68px);
+  }
+  .previews {
+    gap: 12px;
+  }
+  .showcase {
+    padding: 17px 16px 0;
+  }
+  .showcase h3 {
+    font-size: 19px;
+    gap: 8px;
+  }
+  .showcase .app-icon {
+    width: 30px;
+    height: 30px;
+  }
+  .showcase p {
+    font-size: 13px;
   }
 }
 @media (max-width: 760px) {
@@ -964,9 +963,7 @@ dialog::backdrop {
   .actions {
     gap: 0;
   }
-  .actions > a {
-    display: none;
-  }
+
   .circle {
     width: 34px;
     height: 38px;
@@ -975,74 +972,91 @@ dialog::backdrop {
     width: 18px;
     height: 18px;
   }
-  .lead .copy {
-    padding-top: 47px;
+  .intro {
+    display: block;
+    position: relative;
+    padding-block: 48px 46px;
   }
-  .lead h1 {
-    font-size: clamp(30px, 8.35vw, 48px);
-    margin-block: 17px 12px;
+  .hello {
+    font-size: 18px;
   }
-  .product {
-    font-size: 22px;
-    gap: 9px;
+  .intro h1 {
+    font-size: clamp(38px, 9.4vw, 62px);
+    margin: 3px 0 20px -1px;
   }
-  .product .app-icon {
-    width: 37px;
-    height: 37px;
+  .bio,
+  .since {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .since {
+    margin-top: 5px;
+  }
+  .desk {
+    width: 33%;
+    max-width: 176px;
+    position: absolute;
+    top: 42px;
+    right: -2%;
+  }
+  .social {
+    gap: 8px;
+    margin-top: 21px;
+  }
+  .social > * {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .social a {
+    padding: 8px 13px;
+  }
+  .social span {
+    margin-left: 4px;
+  }
+  .previews {
+    grid-template-columns: 1fr;
+    margin-top: 15px;
+  }
+  .showcase {
+    padding: 18px 40% 17px 17px;
+    min-height: 124px;
+    justify-content: center;
+    border-radius: 18px;
   }
   .showcase p {
-    font-size: 15px;
-    line-height: 1.65;
-    max-width: 29em;
-    margin: auto;
+    margin: 9px 0 0;
   }
-  .ctas {
-    margin-top: 22px;
-    gap: 21px;
+  .showcase:before {
+    background: radial-gradient(ellipse 55% 130% at 100% 100%, rgb(var(--glow) / 0.52), transparent);
   }
-  .ctas a {
-    font-size: 14px;
-    line-height: 41px;
+  .showcase .out {
+    display: none;
   }
-  .ctas .visit {
-    padding-inline: 18px;
-  }
-  .lead .phones {
-    width: 117%;
-    margin-left: -8.5%;
-    aspect-ratio: 2.04;
-  }
-  .lead .phones img {
-    top: 14%;
-    width: 35%;
-  }
-  .lead .phones img:first-child {
-    top: 0;
-    width: 42%;
-    left: 29%;
-  }
-  .lead .wide {
-    width: 94%;
+  .showcase:not(:has(.art)) {
+    padding-right: 18px;
   }
   .art {
-    margin-top: 36px;
+    position: absolute;
+    top: 22%;
+    width: 47%;
+    right: -10%;
+    margin: 0;
   }
-  .pair {
-    display: block;
-    padding: 0;
+  .art.phones {
+    right: -7%;
+    width: 47%;
   }
-  .support {
-    padding-top: 44px;
-    margin-top: 8px;
+  .phones img:first-child {
+    width: 54%;
+    left: 23%;
   }
-  .support .copy {
-    margin-bottom: 19px;
+  .phones img:nth-child(2) {
+    width: 42%;
+    left: 2%;
   }
-  .support h2 {
-    font-size: clamp(27px, 7.5vw, 38px);
-  }
-  .support .art {
-    width: 86%;
+  .phones img:nth-child(3) {
+    width: 42%;
+    right: 2%;
   }
   .catalog-title {
     padding: 53px 0 35px;
@@ -1159,11 +1173,15 @@ dialog::backdrop {
     padding: 5px 9px;
     font-size: 12px;
   }
-  .lead .copy {
-    padding-inline: 11px;
+  .desk {
+    top: 48px;
+    width: 32%;
   }
-  .lead p {
-    max-width: 21em;
+  .intro h1 {
+    font-size: 9.6vw;
+  }
+  .social span {
+    margin-left: 0;
   }
 }
 @media (max-width: 360px) {
@@ -1174,8 +1192,9 @@ dialog::backdrop {
     padding-inline: 8px;
     font-size: 13px;
   }
-  .brand svg {
+  .brand img {
     width: 29px;
+    height: 29px;
   }
   .catalog .filters > * {
     padding: 4px 6px;
