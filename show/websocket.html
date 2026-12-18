@@ -111,7 +111,8 @@ form {
 </style>
 
 <body>
-    <div class="container">
+    <p style="padding:24px">这个聊天室依赖旧版 WebSocket 服务，当前仅保留前端示例。<a href="/2016/08/19/websocketlibWS/">阅读原文与代码</a></p>
+    <div class="container" hidden>
         <div id="cover">
             <input type="text" id="username" placeholder="请输入昵称">
             <input type="submit" id="ok" value="确定">
@@ -127,7 +128,7 @@ form {
         </form>
     </div>
 </body>
-<script>
+<script type="text/plain">
 var ul = document.getElementById("ul");
 ul.append = function(text) {
     var li = document.createElement("li");
