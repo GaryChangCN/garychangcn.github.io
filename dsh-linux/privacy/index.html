@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSH Linux 隐私政策与用户权利 · Gary Chang</title>
+  <meta name="description" content="了解 DSH Linux 如何在本机保存项目、如何连接模型服务，以及如何管理文件、授权和个人信息。">
+  <link rel="canonical" href="https://garychang.cn/dsh-linux/privacy/">
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    :root { color-scheme: light dark; --bg:#f7faf9; --ink:#182c29; --muted:#48625d; --line:#ccdcd6; --link:#05684f }
+    @media (prefers-color-scheme:dark) {
+      :root { --bg:#101716; --ink:#ecf4f2; --muted:#b1c6c1; --line:#314b43; --link:#79dfbb }
+    }
+    body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.85 system-ui,"PingFang SC",sans-serif; overflow-wrap:anywhere }
+    main { max-width:43rem; margin:auto; padding:clamp(32px,8vw,92px) 6vw }
+    header { border-bottom:1px solid var(--line); padding-bottom:1.5rem }
+    small,footer { color:var(--muted); font-size:.9rem }
+    h1,h2 { line-height:1.36; text-wrap:balance; margin:0 }
+    h1 { font-size:clamp(1.8rem,5vw,2.65rem); margin:.6rem 0 }
+    h2 { font-size:1.32rem; margin:2.25rem 0 .7rem }
+    p { margin:.7rem 0 }
+    a { color:var(--link); text-underline-offset:.22em }
+    section { scroll-margin-top:2rem }
+    footer { border-top:1px solid var(--line); margin-top:2.4rem; padding-top:1rem }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <small>Gary Chang　/　HarmonyOS</small>
+    <h1>DSH Linux 隐私政策</h1>
+    <small>更新及生效日期　2026 年 12 月 21 日</small>
+    <p>本政策适用于我（GaryChang）开发的 DSH Linux。应用在设备的独立沙箱里运行 Alpine Linux、Node.js 和 DeepSeek Harness（DSH）。终端和文件管理可在本机使用，在线模型推理由你选择的服务商完成。</p>
+    <a href="#rights">管理数据和撤回同意</a>　<a href="#contact">联系开发者</a>
+  </header>
+  <section>
+    <h2>哪些数据保存在设备上</h2>
+    <p>为便于继续工作，Linux 环境会保存项目文件、导入的副本、命令历史、对话记录、账号授权状态和模型配置。登录令牌、密钥等敏感信息也可能保存在环境中。应用还会保存外观、浏览器偏好和端口映射设置。</p>
+    <p>导入文件时，你通过系统选择器指定文件，应用将副本写入当前 Linux 目录。导出时由你选择保存位置。删除副本不会同时删除原文件，已导出的文件也需要在保存位置单独管理。</p>
+  </section>
+  <section>
+    <h2>什么时候会联网</h2>
+    <p>应用使用网络访问和网络状态权限，用于登录、模型请求、网页浏览、终端联网以及提示连接中断。DeepSeek 登录在内置浏览器中完成，授权结果通过设备回环地址交给本机 DSH。登录页可能使用 Cookie 等网站数据维持会话。普通网页可用内置或系统浏览器打开。</p>
+    <p>为完成登录、识别账号、提供模型回复和保障服务安全，你选择的服务可能接收账号及用户标识、IP 地址、设备或浏览器标识、应用和操作系统版本、语言等环境信息，以及请求中的文字、图片等附件、相关代码、文件内容和工具执行结果。DSH 或插件还可能根据配置发送会话日志和诊断信息。</p>
+    <p>使用 DeepSeek 前可查看<a href="https://cdn.deepseek.com/policies/zh-CN/deepseek-privacy-policy.html" rel="noreferrer">DeepSeek 隐私政策</a>。其他模型服务、插件、网站和软件源按各自的规则处理请求。服务所在地区可能与你所在地区不同，数据可能跨境传输。请在使用前核对服务商、处理地点、保存期限和删除方式。</p>
+  </section>
+  <section>
+    <h2>如何控制项目访问和端口映射</h2>
+    <p>终端命令、代理和插件可以在 Linux 内访问或修改文件并连接网络。请只运行可信命令，授权前核对工作目录和数据范围。不要把密码、密钥或未经许可的他人信息放入提示词或附件。</p>
+    <p>映射后的开发服务可由同一设备上的其他应用通过回环地址访问。请为敏感服务设置访问控制，用完后在「设置 → 端口映射」中关闭开发端口。DSH 的 8080 端口用于对话和登录。</p>
+  </section>
+  <section id="rights">
+    <h2>管理数据和撤回同意</h2>
+    <p>你可以用文件页或终端查看、复制、更正和删除本地文件，在 DSH 中管理会话和模型配置。停止 DSH 服务会保留本地记录。要撤回同意，请在「设置 → 关于 DSH Linux → 隐私说明」中选择撤回并退出。</p>
+    <p>如需清除整个本机环境，请先导出需要保留的文件，再通过系统应用管理清除应用数据。此操作会丢失本地项目和设置。撤回同意或清除本机数据无法代替第三方账号注销，请向相应服务商申请查阅、更正、删除云端数据或撤销授权。</p>
+  </section>
+  <section id="contact">
+    <h2>联系开发者</h2>
+    <p>如需行使个人信息权利、咨询或投诉，请发邮件至 <a href="mailto:garychangcn@hotmail.com">garychangcn@hotmail.com</a>，说明涉及的功能和希望处理的事项。请勿附上密码、验证码、完整登录链接或私密项目。我会使用你提供的联系方式和问题描述处理请求。</p>
+    <p>本政策如有更新，会在此页标明日期。涉及信息处理方式的重要变化会在应用中提示。</p>
+  </section>
+  <footer><a href="/">Gary Chang</a>　/　<a href="https://github.com/GaryChangCN/dsh-linux-harmony">DSH Linux 项目</a></footer>
+</main>
+</body>
+</html>
