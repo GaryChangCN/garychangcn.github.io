@@ -30,6 +30,8 @@ try {
   assert.match(initial, /<h1[^>]*>Gary 的自留地<\/h1>/)
   assert.match(initial, /<link rel="icon" href="\/favicon\.ico">/)
   assert.match(initial, /class="intro wrap"[\s\S]+class="work wrap"[\s\S]+class="writing wrap"/)
+  assert.equal((initial.match(/class="showcase /g) || []).length, 4)
+  assert.match(initial, /href="https:\/\/kitedock\.garychang\.cn\/"/)
   assert.match(initial, /href="mailto:garychangcn@hotmail.com"/)
   assert.match(initial, /class="brand"[^>]*><img src="\/favicon\.ico"/)
   assert.doesNotMatch(initial, /lake\.webp|class="clock/)

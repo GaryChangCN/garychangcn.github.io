@@ -82,8 +82,8 @@ function showcase(p) {
     .join('')
   return `<a class="showcase ${p.accent || 'slate'}" href="${esc(p.url)}" target="_blank" rel="noopener">
     <h3>${productIcon(p)}${esc(p.title)}${icon('out')}</h3>
-    <p>${esc(p.summary || p.text)}</p>
-    ${artwork ? `<div class="art ${pictures.length === 3 ? 'phones' : 'wide'}">${artwork}</div>` : ''}
+    <p>${esc(p.summary || p.text)}</p>${artwork ? `
+    <div class="art ${pictures.length === 3 ? 'phones' : 'wide'}">${artwork}</div>` : ''}
   </a>`
 }
 

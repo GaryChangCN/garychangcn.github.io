@@ -12,7 +12,7 @@ const check = process.argv.includes('--check')
 const articles = '/archives/'
 const works = '/projects/'
 const featured = projects.filter((p) => p.featured).sort((a, b) => a.featured - b.featured)
-const picks = [...new Set([...featured, ...projects])].slice(0, 3)
+const picks = [...new Set([...featured, ...projects])].slice(0, 4)
 
 function emit(file, text) {
   if (
