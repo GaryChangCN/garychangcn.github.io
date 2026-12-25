@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>研究了几天 Skydive，我选择大睡理论 · Gary 的自留地</title>
+<meta name="description" content="一、起因是我觉得这个东西我也能做 事情最开始，我只是想让 AI 帮我点一下手机 App。 几天之后，我开始研究英伟达 B300 的显存带宽、NVFP4 混合精度量化、CUDA Megakernel 和 KV Cache 热切换。 等一下，我一个搞客户端开发的，为什么会研究到这里？ 前段时间，OpenAI 发布">
+<link rel="canonical" href="https://garychang.cn/posts/skydive-sleep-theory/">
+<meta property="og:title" content="研究了几天 Skydive，我选择大睡理论 · Gary 的自留地">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://garychang.cn/posts/skydive-sleep-theory/">
+<meta property="og:image" content="https://garychang.cn/favicon.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="alternate" type="application/rss+xml" title="Gary Chang" href="/feed.xml">
+<script>try{document.documentElement.dataset.theme=localStorage.theme||'dark'}catch{}</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+</head>
+<body class="inner">
+<header class="bar"><div class="wrap bar-inner">
+<a href="/" class="brand" aria-label="Gary Chang 首页"><img src="/favicon.ico" width="32" height="32" alt="">GaryChang</a>
+<nav aria-label="主导航"><a href="/" >首页</a><a href="/projects/" >作品</a><a href="/archives/" aria-current="page">文章</a><a href="/about/" >关于</a></nav>
+<div class="actions"><a class="circle" href="https://github.com/GaryChangCN" aria-label="GitHub"><svg class="i github" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.63 22.4c.58.11.79-.25.79-.55v-2.14c-3.22.7-3.9-1.38-3.9-1.38-.52-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.77 2.71 1.26 3.37.96.1-.74.41-1.25.74-1.54-2.57-.29-5.27-1.28-5.27-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.19-1.49 3.16-1.18 3.16-1.18.64 1.59.24 2.76.12 3.05a4.46 4.46 0 0 1 1.18 3.1c0 4.43-2.7 5.41-5.28 5.69.42.36.79 1.07.79 2.16v3.16c0 .3.2.67.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg></a><button class="circle" id="find" aria-label="搜索作品和文章" title="搜索（/）"><svg class="i search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg></button>
+<button class="circle" id="theme" aria-label="切换深色模式" title="切换明暗主题"><svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button></div>
+</div></header>
+<main class="wrap"><article class="paper">
+    <a class="back" href="/archives/">← 全部文章</a>
+    <h1>研究了几天 Skydive，我选择大睡理论</h1>
+    <div class="meta"><time>2026-12-24</time><a href="/categories/%E5%BC%80%E5%8F%91%E8%AE%B0%E5%BD%95/">开发记录</a><a href="/tags/AI/"># AI</a><a href="/tags/Skydive/"># Skydive</a></div>
+    <details><summary>文章目录</summary><a href="#%E4%B8%80-%E8%B5%B7%E5%9B%A0%E6%98%AF%E6%88%91%E8%A7%89%E5%BE%97%E8%BF%99%E4%B8%AA%E4%B8%9C%E8%A5%BF%E6%88%91%E4%B9%9F%E8%83%BD%E5%81%9A">一、起因是我觉得这个东西我也能做</a><a href="#%E4%BA%8C-%E6%88%91%E5%92%8C-Codex-%E6%8A%8A-Skydive-%E7%A0%94%E7%A9%B6%E4%BA%86%E4%B8%AA%E9%81%8D">二、我和 Codex 把 Skydive 研究了个遍</a><a href="#%E4%B8%89-%E5%AE%83%E7%9C%9F%E7%9A%84%E8%83%BD%E7%94%A8-%E5%B0%B1%E6%98%AF%E6%9C%89%E7%82%B9%E6%85%A2">三、它真的能用，就是有点慢</a><a href="#%E5%9B%9B-%E4%BA%8E%E6%98%AF%E6%88%91%E4%BB%AC%E5%BC%80%E5%A7%8B%E4%BA%86%E4%B8%80%E8%BD%AE%E5%8F%88%E4%B8%80%E8%BD%AE%E7%9A%84%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96">四、于是我们开始了一轮又一轮的性能优化</a><a href="#%E4%BA%94-%E9%82%A3%E4%BA%9B%E5%BC%80%E6%BA%90%E7%9A%84-Skydive-%E5%B9%B3%E6%9B%BF-%E5%88%B0%E5%BA%95%E6%98%AF%E6%80%8E%E4%B9%88%E5%81%9A%E5%88%B0%E7%9A%84">五、那些开源的 Skydive 平替，到底是怎么做到的？</a><a href="#%E5%85%AD-%E7%9B%B4%E5%88%B0%E6%88%91%E7%9C%8B%E5%88%B0%E4%BA%86-FlashCUA">六、直到我看到了 FlashCUA</a><a href="#%E4%B8%83-%E6%88%91%E7%BB%88%E4%BA%8E%E6%90%9E%E6%98%8E%E7%99%BD%E8%87%AA%E5%B7%B1%E5%9C%A8%E5%92%8C%E8%B0%81%E7%AB%9E%E4%BA%89%E4%BA%86">七、我终于搞明白自己在和谁竞争了</a><a href="#%E5%85%AB-%E4%BA%8E%E6%98%AF-%E6%88%91%E9%80%89%E6%8B%A9%E5%A4%A7%E7%9D%A1%E7%90%86%E8%AE%BA">八、于是，我选择大睡理论</a></details><div class="prose"><h2 id="一-起因是我觉得这个东西我也能做">一、起因是我觉得这个东西我也能做</h2>
+<p>事情最开始，我只是想让 AI 帮我点一下手机 App。</p>
+<p>几天之后，我开始研究英伟达 B300 的显存带宽、NVFP4 混合精度量化、CUDA Megakernel 和 KV Cache 热切换。</p>
+<p>等一下，我一个搞客户端开发的，为什么会研究到这里？</p>
+<p>前段时间，OpenAI 发布了 <a href="https://openai.com/index/meet-skydive/">Skydive</a>。</p>
+<p>如果你还没体验过，强烈建议找机会试一下。它可能是近期少数几个让我真正产生「卧槽」这种感觉的 AI 产品。</p>
+<p>过去我们使用 Computer Use，大概是这样的。</p>
+<p>你给 AI 布置一个任务，它截一张图，思考几秒，移动鼠标，点击，再截一张图，再思考几秒。</p>
+<p>整个过程非常适合你起身去接杯水。</p>
+<p>Skydive 给我的感觉完全不同。</p>
+<p>你可以一边说话，一边看着它操作电脑。你的话还没说完，它可能已经开始干活了。发现它理解错了，直接开口纠正，甚至可以随时抢过鼠标自己操作。</p>
+<p>整个过程非常自然，像有个人坐在你旁边，听你指挥。</p>
+<p>我当时就在想，这个东西要是放到手机上，应该会非常有意思。</p>
+<p>尤其是探索式测试。</p>
+<p>想象一下，你对着手机说：</p>
+<blockquote>
+<p>帮我打开附近的商户列表，按照好评排序。</p>
+</blockquote>
+<p>AI 开始操作。</p>
+<blockquote>
+<p>哎，等等，还是按照距离排序吧。</p>
+</blockquote>
+<p>它立刻调整操作。</p>
+<blockquote>
+<p>帮我看看前三家店的人均消费有什么区别。</p>
+</blockquote>
+<p>中途你可以随时上手操作，操作完再让它继续。</p>
+<p>而且我之前已经做过移动端自动化项目，让 Coding Agent 可以直接操作、调试和测试 Android App，在客户端控制、页面观测、动作执行方面已经有了一些积累。</p>
+<p>这么一想，似乎也没有多难。</p>
+<p>甚至有一件更有意思的事情。</p>
+<p><strong>我在写第一行代码之前，就已经成功让 Skydive 操作手机 App 了。</strong></p>
+<p>方法非常简单，用 scrcpy 把 Android 手机投屏到 Mac 上，然后让 Skydive 操作这个投屏窗口。</p>
+<p>它真的能用。</p>
+<p>这给了我极大的信心。</p>
+<p>于是，我新建了一个仓库，开始实现这个想法。</p>
+<h2 id="二-我和-Codex-把-Skydive-研究了个遍">二、我和 Codex 把 Skydive 研究了个遍</h2>
+<p>正式动手之前，我和 Codex 花了不少时间研究 Skydive。</p>
+<p>我们翻了 OpenAI 的官方介绍、模型文档、技术报告，研究了 Mac 客户端能够观察到的实现细节，还把市面上几个热门的开源平替项目拉出来挨个分析。</p>
+<p>包括 Freefall、Opensky、DeskDive、DeepDive、iCode Dive。</p>
+<p>甚至连 Skydive 客户端里能够观察到的 33 条动作指令，我们都逐条整理了出来。</p>
+<p>鼠标移动、点击、拖动、滚动、文字输入、快捷键、等待、画框、标注……</p>
+<p>研究到后来，我发现自己和 Codex 讨论的内容越来越细。</p>
+<p>用户说话的时候，要不要立即暂停正在执行的动作？</p>
+<p>模型怎么知道自己发出的点击指令对应的是哪一帧画面？</p>
+<p>用户手动接管之后，多久应该自动交还控制权？</p>
+<p>模型正在执行上一个任务的时候，新的画面能不能提前影响下一次决策？</p>
+<p>由于一次性讨论的内容实在太多，我还专门跟 Codex 说过一句：</p>
+<blockquote>
+<p>我的碳基大脑是小模型，比不上你的硅基大模型，我没法判断，你得逐项和我讨论。</p>
+</blockquote>
+<p>最后，我们确定了一套自己认为相当合理的架构。</p>
+<pre><code class="language-text">       用户语音             手机画面
+           │                   │
+           ▼                   ▼
+       Mac 麦克风           scrcpy 视频流
+           │                   │
+           └─────────┬─────────┘
+                     ▼
+              Dive Runtime
+                     │
+                     ▼
+              GPT-Live 1.2
+                     │
+                     ▼
+                 推理模型
+                     │
+                     ▼
+              原生动作执行器
+                     │
+                     ▼
+                 Android App
+</code></pre>
+<p>整个 Runtime 运行在 Mac 上，云端只调用模型服务。</p>
+<p>实时音视频、任务管理、动作调度、画面校验、人工接管，都由我们自己实现。</p>
+<p>原生 Swift 开发 Mac 客户端，WebRTC 负责实时通信，Apple Voice Processing 负责回声消除，Android 宿主直接集成原生控制能力。</p>
+<p>我们还做了独立的虚拟指针、动作速度调节、实时延迟展示、控制权状态提示。</p>
+<p>甚至设计了一个挺好看的 Logo。</p>
+<p>说实话，做到这里的时候，我已经开始畅想后面怎么扩展到 iOS，以及如何让它承担更复杂的 QA 任务了。</p>
+<p>然后，我们开始了第一次真正的体验验收。</p>
+<h2 id="三-它真的能用-就是有点慢">三、它真的能用，就是有点慢</h2>
+<p>还是那个商户排序的场景。</p>
+<p>我让 AI 打开排序菜单，然后在操作过程中改口，要求它选择「离我最近」。</p>
+<p>它听懂了。</p>
+<p>它成功终止了原来的操作。</p>
+<p>它正确选择了新的排序方式。</p>
+<p>整个过程用了 <strong>8.7 秒</strong>。</p>
+<p>……</p>
+<p>当然，这个数字包含了我说话的时间。我们后来仔细拆了一下，真正从改口说完到它发出点击指令，大约需要 3.2 秒。</p>
+<p>但 3.2 秒依然很慢。</p>
+<p>尤其是你已经体验过 Skydive 之后。</p>
+<p>为了弄清楚差距到底在哪里，我们专门做了一个模拟测试页面，让 Skydive 和我们自己的 Dive 完成相同的操作。</p>
+<p>菜单出现之前，模型不知道目标按钮会出现在哪个位置。菜单出现之后，立即找到并点击指定选项。</p>
+<p>每组测试三次。</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th style="text-align:right">菜单出现到正确点击的中位耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI Skydive</td>
+<td style="text-align:right"><strong>672 ms</strong></td>
+</tr>
+<tr>
+<td>Dive 原型</td>
+<td style="text-align:right">3,346 ms</td>
+</tr>
+<tr>
+<td>Dive 原型主动追加推理请求</td>
+<td style="text-align:right">7,195 ms</td>
+</tr>
+</tbody>
+</table>
+<p>虽然样本量很小，双方的输入方式和运行环境也不完全相同，但这个结果已经足够让我意识到问题的严重性。</p>
+<p>我们和 Skydive 之间，差了将近五倍。</p>
+<p>更让人困惑的是，我们用的也是 OpenAI 的模型。</p>
+<p>根据 OpenAI 的<a href="https://deploymentsafety.openai.com/gpt-6-1-terra/skydive">官方技术报告</a>，Skydive 使用了 GPT-6.1 Terra。</p>
+<p>我们的推理模型也是 GPT-6.1 Terra。</p>
+<p>大家用的模型都一样，凭什么你这么快？</p>
+<h2 id="四-于是我们开始了一轮又一轮的性能优化">四、于是我们开始了一轮又一轮的性能优化</h2>
+<p>作为一个客户端开发者，遇到性能问题，第一反应自然是拆链路、打埋点、做对照实验。</p>
+<p>首先排查手机端。</p>
+<p>镜像延迟大约 42 ms，原生点击动作的回执大约 32～44 ms。</p>
+<p>很好，手机端基本可以排除了。</p>
+<p>接下来排查模型。</p>
+<p>是不是 Terra 太重了？换成更轻量的 Luna 呢？</p>
+<p>是不是模型思考的时间太长了？把 Reasoning Effort 调成 none 呢？</p>
+<p>于是，我们跑了 36 次真实模型调用。</p>
+<table>
+<thead>
+<tr>
+<th>模型配置</th>
+<th style="text-align:right">菜单出现到点击的中位耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terra + low</td>
+<td style="text-align:right">3,489 ms</td>
+</tr>
+<tr>
+<td>Terra + none</td>
+<td style="text-align:right">3,371 ms</td>
+</tr>
+<tr>
+<td>Luna + low</td>
+<td style="text-align:right">2,835 ms</td>
+</tr>
+<tr>
+<td>Luna + none</td>
+<td style="text-align:right">3,318 ms</td>
+</tr>
+</tbody>
+</table>
+<p>换成 Luna 并关闭思考，最终只快了约 5%。</p>
+<p>那会不会是 OpenAI 内部的模型委托机制太慢了？</p>
+<p>我们又把原来的 Responses Delegation 换成 Client Delegation，由 Mac 自己管理推理请求和任务上下文，可以自由选择第三方视觉模型。</p>
+<p>接着又跑了 48 次独立视觉请求。</p>
+<p>这次终于有了明显的提升。</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align:right">收到正确动作的中位耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-6.1 Terra + none</td>
+<td style="text-align:right">1,754 ms</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash + none</td>
+<td style="text-align:right"><strong>918 ms</strong></td>
+</tr>
+</tbody>
+</table>
+<p>快了接近一倍！</p>
+<p>于是我们把 DeepSeek 正式接进了 Dive，又解决了推理请求和截图精确关联的问题。</p>
+<p>但跑完整条语音链路之后，依然有接近两秒的延迟。</p>
+<p>因为还有一个问题。</p>
+<p><strong>用户说完话之后，GPT-Live 自己决定发起委托，就需要等待一秒多。</strong></p>
+<p>那我们能不能提前开始推理？</p>
+<p>可以。</p>
+<p>我们又利用 Mac 自带的语音识别能力，在用户即将说完的时候提前向 DeepSeek 发起请求。等 GPT-Live 的正式委托到达，如果两边识别的内容一致，就直接复用提前推理的结果。</p>
+<p>这样就能把两段等待时间重叠起来。</p>
+<p>与此同时，我们还发现 DeepSeek 在一些长屏页面上的坐标定位不够准确，于是又引入 Apple Vision，在本地对同一张截图进行文字识别，校准模型返回的点击坐标。</p>
+<p>折腾完这一切，我们重新跑了 12 条通用语音指令。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align:right">优化前</th>
+<th style="text-align:right">优化后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语音结束到推理请求启动</td>
+<td style="text-align:right">1,222 ms</td>
+<td style="text-align:right">330 ms</td>
+</tr>
+<tr>
+<td>语音结束到模拟点击</td>
+<td style="text-align:right">1,982 ms</td>
+<td style="text-align:right"><strong>1,661 ms</strong></td>
+</tr>
+<tr>
+<td>最慢一次</td>
+<td style="text-align:right">2,504 ms</td>
+<td style="text-align:right">3,283 ms</td>
+</tr>
+</tbody>
+</table>
+<p>推理请求提前了将近 900 ms，最终的端到端体验提升了 321 ms。</p>
+<p>更麻烦的是，新的 OCR 校验又引入了新的问题。真实手机画面里，小字、图标、视频压缩都有可能影响识别，导致一些原本可能正确的点击被拦截。</p>
+<p>在整个真机迭代测试过程中，12 次尝试有 7 次被文字校验拦住。这里面包含多个开发中间版本，不能作为最终准确率，但足以说明问题。</p>
+<p>到了这个阶段，我突然意识到一件事情。</p>
+<p><strong>我们为了弥补模型的能力不足，正在给系统引入越来越多的复杂度。</strong></p>
+<p>而这些复杂度，又在制造新的问题。</p>
+<h2 id="五-那些开源的-Skydive-平替-到底是怎么做到的">五、那些开源的 Skydive 平替，到底是怎么做到的？</h2>
+<p>这个问题其实困扰了我很久。</p>
+<p>Skydive 发布之后，GitHub 上很快就出现了一批开源平替项目。有些项目短短几天就收获了大量 Star。</p>
+<p>看着它们的演示视频，我一度怀疑是不是我们架构设计错了，或者漏掉了某个特别重要的技术细节。</p>
+<p>直到我认真翻完了它们的性能报告。</p>
+<h3 id="Freefall">Freefall</h3>
+<p>Freefall 是其中一个非常优秀的开源项目，原生 Mac 客户端，支持实时语音、视觉操作、后台执行和安全检查。</p>
+<p>它的<a href="https://github.com/walidboulanouar/freefall/blob/main/BENCHMARKS.md">性能报告</a>非常有意思。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th style="text-align:right">假设模型瞬间返回</th>
+<th style="text-align:right">加入模拟模型耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>向下滚动</td>
+<td style="text-align:right">23 ms</td>
+<td style="text-align:right">24 ms</td>
+</tr>
+<tr>
+<td>输入文字</td>
+<td style="text-align:right">46 ms</td>
+<td style="text-align:right">1,232 ms</td>
+</tr>
+<tr>
+<td>点击指定位置</td>
+<td style="text-align:right">45 ms</td>
+<td style="text-align:right">1,678 ms</td>
+</tr>
+</tbody>
+</table>
+<p>这个测试甚至还没有算语音转文字的时间，也不涵盖它的 Live 模式。</p>
+<p>看到 1,678 ms 这个数字的时候，我莫名其妙地感到了一丝亲切。</p>
+<p>毕竟我们刚刚优化到了 1,661 ms。</p>
+<p>虽然两组数据不能直接比较，但大家遇到的困难确实很相似。</p>
+<h3 id="Opensky">Opensky</h3>
+<p>另一个热门项目 <a href="https://github.com/saadkamal/opensky">Opensky</a>，展示了 266 ms 的语音操作延迟。</p>
+<p>很快。</p>
+<p>但仔细看它的测试说明，这个操作是「向下滚动」。</p>
+<p>零截图，零视觉模型调用。</p>
+<p>当它需要真正理解画面时，本地 Qwen3-VL 2B 定位控件需要约 1.14 秒，Gemini Live 从语音结束到首次动作请求需要约 1.31 秒。</p>
+<h3 id="其他项目">其他项目</h3>
+<p>DeskDive 可以做到 6 ms 以内的截屏。</p>
+<p>DeepDive 在 Apple Silicon 上，通过本地 MLX 和增量 KV Cache，将部分模型的单步耗时压到了四百多毫秒，但对应的复杂任务并没有成功完成。</p>
+<p>这些项目都有非常值得学习的工程实现。</p>
+<p>但我逐渐发现，很多时候，大家所说的「实时」其实指的是不同的东西。</p>
+<p>实时采集画面、实时听到用户说话、实时停止鼠标、实时执行已经确定的指令，以及实时理解一个刚出现的陌生界面并做出正确决策。</p>
+<p>这五件事情，技术难度相差非常大。</p>
+<p>尤其是最后一件。</p>
+<h2 id="六-直到我看到了-FlashCUA">六、直到我看到了 FlashCUA</h2>
+<p>12 月 22 日，CMU 的研究团队发布了一篇文章。</p>
+<p><a href="https://cmu-l3.github.io/blog/2026/flashcua/">FlashCUA: Turning Open-Source VLMs into Real-Time Computer-Use</a></p>
+<p>如果你对实时 GUI Agent 感兴趣，我非常推荐你完整读一遍。</p>
+<p>这篇文章基本解答了我这几天最大的疑惑。</p>
+<p>他们使用开源的 Qwen4-35B-A3B 模型，没有额外训练，在单张 B300 上实现了约 100 ms 的单轮端到端延迟。</p>
+<p>在一个网页打靶游戏中，每次点击正确目标之后，下一个目标才会随机出现。</p>
+<p>30 个目标的平均反应时间如下。</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th style="text-align:right">平均反应时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI Skydive</td>
+<td style="text-align:right">504 ms</td>
+</tr>
+<tr>
+<td>FlashCUA + DeepSeek</td>
+<td style="text-align:right">352 ms</td>
+</tr>
+<tr>
+<td>FlashCUA + Qwen4</td>
+<td style="text-align:right"><strong>219 ms</strong></td>
+</tr>
+</tbody>
+</table>
+<p>比 Skydive 还快。</p>
+<p>看到这里，我又燃起了希望。</p>
+<p>既然开源模型都可以做到，代码也开源了，那我们直接抄作业不就好了？</p>
+<p>然后我继续往下读。</p>
+<h3 id="先看他们是怎么分配这-100-ms-的">先看他们是怎么分配这 100 ms 的</h3>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th style="text-align:right">耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>截屏与上传</td>
+<td style="text-align:right">25 ms</td>
+</tr>
+<tr>
+<td>视觉编码</td>
+<td style="text-align:right">16 ms</td>
+</tr>
+<tr>
+<td>Prefill</td>
+<td style="text-align:right">20 ms</td>
+</tr>
+<tr>
+<td>Decode</td>
+<td style="text-align:right">19 ms</td>
+</tr>
+<tr>
+<td>返回与执行</td>
+<td style="text-align:right">20 ms</td>
+</tr>
+<tr>
+<td><strong>总计</strong></td>
+<td style="text-align:right"><strong>100 ms</strong></td>
+</tr>
+</tbody>
+</table>
+<p>在我们还在为收到一个完整点击指令需要 900 ms 而高兴的时候，他们已经把整个模型推理过程压缩到了 55 ms 左右。</p>
+<p>他们是怎么做到的？</p>
+<h3 id="第一件事-让模型少说废话">第一件事，让模型少说废话</h3>
+<p>假设模型决定点击一个坐标，传统的 Function Calling 可能需要生成类似这样的内容。</p>
+<pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;computer_use&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;arguments&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;action&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;click&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;x&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">511</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;y&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">413</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<p>而 FlashCUA 设计了一套极其紧凑的动作语言 RIL。</p>
+<pre><code class="language-text">«click!511,413»
+</code></pre>
+<p>一次点击的输出从大约 50 个 token 缩短到了 10 个以内。</p>
+<p>这个我能做。</p>
+<h3 id="第二件事-让整个系统并行工作">第二件事，让整个系统并行工作</h3>
+<p>模型还在处理上一帧的时候，客户端就开始采集、传输下一帧。</p>
+<p>客户端正在执行上一个动作的时候，GPU 已经开始处理下一张图片。</p>
+<p>配合增量画面传输、H.265、QUIC 长连接、流式动作执行，尽可能减少各个环节互相等待的时间。</p>
+<p>这个我也能做。</p>
+<p>当然，流水线主要提升的是连续操作的频率。对于必须等新目标出现才能做出判断的任务，单次推理延迟依然绕不过去。</p>
+<h3 id="第三件事-把模型的推理速度干到每秒-1-000-个-token">第三件事，把模型的推理速度干到每秒 1,000 个 token</h3>
+<p>从这里开始，事情逐渐变得不对劲了。</p>
+<p>首先，他们使用 NVFP4 混合精度权重，减少 GPU 每次推理需要从显存读取的数据量。</p>
+<p>然后，他们使用定制的 CUDA Megakernel，将原本大量零碎的 GPU 计算合并起来，减少中间数据反复读写显存的开销。</p>
+<p>接着，利用推测解码和多 token 预测，让模型一次验证多个候选 token。</p>
+<p>最终实现了：</p>
+<ul>
+<li>每秒超过 1,000 个 token 的解码速度。</li>
+<li>每秒约 10 万个 token 的预填充速度。</li>
+</ul>
+<p>为了避免连续输入截图导致上下文迅速膨胀，他们甚至还利用 GPU 在相邻两轮推理之间的空闲时间，提前压缩历史截图、重新计算上下文，并在合适的时候切换到新的 KV Cache。</p>
+<p>读到这里，我决定停下来思考一下。</p>
+<p>我原本只是想让手机 App 里的一个按钮点得快一点。</p>
+<h3 id="第四件事-准备几张-B300">第四件事，准备几张 B300</h3>
+<p>最后，我们再看看他们的硬件配置。</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>GPU 配置</th>
+<th style="text-align:right">单轮耗时</th>
+<th style="text-align:right">OSWorld-50 得分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen4-35B-A3B</td>
+<td>1 × B300</td>
+<td style="text-align:right">≈100 ms</td>
+<td style="text-align:right">75.8%</td>
+</tr>
+<tr>
+<td>Muse-Glimmer-30B</td>
+<td>1 × B300</td>
+<td style="text-align:right">≈200 ms</td>
+<td style="text-align:right">71.6%</td>
+</tr>
+<tr>
+<td>Inkling-Small-2-594B</td>
+<td>2 × B300</td>
+<td style="text-align:right">170 ms</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>DeepSeek-V4.1-Flash</td>
+<td>4 × B300</td>
+<td style="text-align:right">135 ms</td>
+<td style="text-align:right">87.6%</td>
+</tr>
+</tbody>
+</table>
+<p>这时候我才反应过来，原来论文里最吸引我的两个数字，100 ms 的延迟和 87.6% 的任务得分，来自两套不同的模型和硬件配置。</p>
+<p>而且这 100 ms 还没有包含完整的语音交互链路。</p>
+<p>更有意思的是，在文章最后的 Limitations 章节，作者还特别提到，他们发现 DeepSeek 和 Inkling 有时会输出偏差约 40 像素的纵坐标。</p>
+<p>好家伙。</p>
+<p>我们也遇到了。</p>
+<h2 id="七-我终于搞明白自己在和谁竞争了">七、我终于搞明白自己在和谁竞争了</h2>
+<p>整个项目做下来，我觉得自己最大的认知变化，是重新理解了 Skydive 这个产品的技术构成。</p>
+<p>最开始，我以为它是一个做得非常好的 Agent 应用。</p>
+<p>现在我更愿意把它理解成一个从模型推理基础设施一路优化到客户端交互的完整系统。</p>
+<p>至于 OpenAI 内部具体采用了哪些推理优化技术，目前并没有完全公开。FlashCUA 至少向我们展示了一条可行的技术路线，以及这条路线的工程成本。</p>
+<p>事实上，最近也有其他研究在向这个方向努力。</p>
+<p><a href="https://arxiv.org/abs/2612.35593">MiniSkydive</a> 通过将快速操作和复杂推理解耦，把单步动作延迟从 2,541 ms 降到了 1,096 ms。</p>
+<p><a href="https://arxiv.org/abs/2612.36607">Skydive-Neo</a> 则开始训练原生双工语音适配器，结合多卡推理和多 token 预测，将服务端的语音结束响应时间压到了约 470 ms。</p>
+<p>越往下研究，越能发现这件事情的技术重心正在发生变化。</p>
+<table>
+<thead>
+<tr>
+<th>技术方向</th>
+<th>我们的情况</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客户端开发</td>
+<td>擅长</td>
+</tr>
+<tr>
+<td>手机原生控制</td>
+<td>擅长</td>
+</tr>
+<tr>
+<td>音视频传输</td>
+<td>可以搞</td>
+</tr>
+<tr>
+<td>Agent Runtime</td>
+<td>可以搞</td>
+</tr>
+<tr>
+<td>动作协议和流水线</td>
+<td>可以搞</td>
+</tr>
+<tr>
+<td>GPU 算子优化</td>
+<td>得重新学</td>
+</tr>
+<tr>
+<td>大模型推理引擎</td>
+<td>得重新学</td>
+</tr>
+<tr>
+<td>多模态模型训练</td>
+<td>得重新学</td>
+</tr>
+<tr>
+<td>高性能 GPU 集群</td>
+<td>得先有钱</td>
+</tr>
+</tbody>
+</table>
+<p>当然，FlashCUA 已经开源了，很多基础能力可以直接复用，也有一些项目正在探索消费级 GPU 上的低延迟部署。</p>
+<p>如果我的目标是研究大模型推理优化，这会是一个非常有意思的方向。</p>
+<p>但我的目标是做一个好用的移动端智能交互与测试工具。</p>
+<p>这两件事之间，似乎已经隔了好几个工种。</p>
+<h2 id="八-于是-我选择大睡理论">八、于是，我选择大睡理论</h2>
+<p>最近 AI 圈有一个很有意思的梗，叫<a href="https://www.jiemian.com/article/15475264.html">大睡理论</a>。</p>
+<p>大意是说，今天你熬几个通宵才能解决的问题，也许等下一代模型发布，一句话就解决了。</p>
+<p>所以不如先好好睡觉，把更好的身体留给更强的模型。</p>
+<p>以前我一直觉得这是个段子。</p>
+<p>现在我觉得，它甚至可以成为一种技术选型方法。</p>
+<p>在这几天的开发过程中，我曾经非常认真地考虑过一系列问题。</p>
+<p>怎么用本地语音识别弥补 Live 模型的响应延迟？</p>
+<p>怎么用 OCR 弥补视觉模型的定位偏差？</p>
+<p>怎么通过提前推理弥补模型的决策速度？</p>
+<p>怎么设计一套更加复杂的调度机制，让两个模型配合得更自然？</p>
+<p>这些问题都可以继续研究，也都还有优化空间。</p>
+<p>但假设过几个月，某家模型厂商开放了一个原生支持实时音视频输入、连续视觉决策、低延迟动作输出的模型 API。</p>
+<p>我今天为了弥补这些能力而写下的大量代码，可能都得删掉。</p>
+<p>而且越是精心设计的补偿机制，到时候可能越难删。</p>
+<p>这里面有一个值得思考的问题。</p>
+<p><strong>当我们为 AI 应用设计一套复杂的架构时，有多少复杂度来自业务本身，又有多少复杂度来自当前这一代模型的能力缺陷？</strong></p>
+<p>目标 App 怎么安全地接受 AI 的操作，用户如何随时接管，哪些业务动作需要二次确认，如何判断一个测试任务真正完成了，这些问题即使模型再进化几代，依然值得我们自己解决。</p>
+<p>至于怎样让一个通用视觉模型更快地理解一张截图，怎样让一个模型更准确地预测点击坐标，怎样让 GPU 每秒多吐几百个 token……</p>
+<p>全世界有一群比我专业得多的人，正在投入大量的时间、资金和算力解决这些问题。</p>
+<p>我决定相信他们。</p>
+<p>所以，这个项目暂时停在了 M3。</p>
+<p>已经实现的客户端能力、动作协议、控制机制和测试体系都会保留下来。等到有合适的底层模型出现，再把它们接起来，看看能做到什么程度。</p>
+<p>这几天的折腾倒也没有白费。</p>
+<p>至少现在我已经知道，下一次模型厂商发布新产品的时候，我应该重点关注哪些指标，应该用什么样的实验去验证，以及哪些东西值得自己动手做。</p>
+<p>还有一件挺有意思的事。</p>
+<p>项目刚开始的时候，我和 Codex 逐条讨论 Skydive 的 33 条动作指令，决定哪些需要保留到手机端。</p>
+<p>其中有一条指令，我当时毫不犹豫地选择了保留。</p>
+<pre><code class="language-text">sleep
+</code></pre>
+<p>当时是给 AI 设计的。</p>
+<p>现在看来，我自己也用得上。</p>
+<p>晚安。</p>
+</div>
+    <div class="related"><a href="/posts/harmonyos-airdrop/">分析 鸿蒙 app 能否兼容 airdrop →</a></div>
+  </article></main>
+<footer class="wrap"><span>© 2016–2026 Gary Chang</span><a href="https://github.com/GaryChangCN">GitHub</a><a href="/feed.xml">RSS</a><a href="mailto:garychangcn@hotmail.com">联系我</a></footer>
+<dialog aria-label="搜索作品和文章"><div class="query"><svg class="i search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg><input aria-label="搜索" type="search" placeholder="搜索作品、文章、标签…" autofocus><button aria-label="关闭搜索"><svg class="i close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="results" aria-live="polite"></div></dialog>
+</body>
+</html>
